@@ -1,0 +1,1 @@
+import express from'express';import{flags}from'./domain.mjs';const d=flags(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',flags:d.items.length}));const p=Number(process.env.ROLLOUT_PORT)||20100;a.listen(p,'0.0.0.0',()=>console.log(`Feature rollout service on 0.0.0.0:${p}`));
